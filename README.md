@@ -20,8 +20,6 @@ GrowNexia membantu karyawan menentukan jabatan tujuan (*career aspiration*), men
 
 Dalam rancangan produksi, GrowNexia bertindak sebagai aplikasi antarmuka yang membaca dan menulis data langsung ke database Human Capital (HC). Data utama meliputi data karyawan, jabatan, kompetensi, standar kompetensi, program pengembangan, progres, dan review.
 
-Repository ini menggunakan database MySQL dummy untuk kebutuhan demonstrasi dan laporan kerja praktik. Database HC asli tidak disertakan karena bersifat internal.
-
 ## Teknologi
 
 | Bagian | Teknologi |
@@ -113,9 +111,10 @@ Setelah menjalankan seeder, akun berikut tersedia:
 | Peran | Email | Password |
 | --- | --- | --- |
 | Karyawan | `aliyah@growpath.test` | `password` |
+| Atasan | `nadia.manager@growpath.test ` | `password` |
 | HC / data demo | `hc@growpath.test` | `password` |
 
-> Akun dan data ini hanya untuk demo. Jangan gunakan password tersebut pada lingkungan produksi.
+> Akun dan data ini hanya untuk demo.
 
 ## Struktur direktori
 
@@ -138,7 +137,7 @@ Apabila ingin mengimpor data demo melalui phpMyAdmin, gunakan file berikut:
 deployment/grownexia-database.sql
 ```
 
-Buat database `grownexia`, pilih menu **Import** di phpMyAdmin, lalu unggah file tersebut. Jangan mengimpor data internal atau kredensial dari database HC asli ke repository ini.
+Buat database `grownexia`, pilih menu **Import** di phpMyAdmin, lalu unggah file tersebut.
 
 ## Build production
 
