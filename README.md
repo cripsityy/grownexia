@@ -149,15 +149,3 @@ npm run build
 ```
 
 Sebelum deployment, pastikan nilai `APP_ENV`, `APP_DEBUG`, `APP_URL`, dan konfigurasi database pada `.env` sudah sesuai dengan server tujuan. Jangan pernah mengunggah file `.env` ke repository.
-
-## Dokumentasi
-
-Diagram pendukung tersedia pada folder [`documentation`](documentation), termasuk:
-
-- Flowchart GrowNexia
-- Use Case Diagram
-- Sequence Diagram
-
-## Lisensi
-
-Proyek ini dibuat untuk kebutuhan kerja praktik dan demonstrasi akademik.
