@@ -1,59 +1,163 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# GrowNexia
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+> Platform pengembangan individu karyawan (*Employee Individual Development Platform*) untuk membantu pemetaan kompetensi, aspirasi karier, dan aktivitas pengembangan.
 
-## About Laravel
+GrowNexia membantu karyawan menentukan jabatan tujuan (*career aspiration*), mengetahui kesenjangan kompetensi (*competency gap*), menyusun target pengembangan, serta mencatat progres aktivitas. Atasan dapat memantau perkembangan bawahannya dan memberikan *performance review*.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Fitur utama
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- Autentikasi dan hak akses pengguna.
+- Profil karyawan, jabatan, dan departemen.
+- Pemilihan *career aspiration* atau jabatan tujuan.
+- Perhitungan dan tampilan *competency gap* berdasarkan jabatan tujuan.
+- Target pengembangan dan aktivitas dengan pendekatan 70:20:10.
+- Rekomendasi **Formal Learning** dan **Social Learning** sesuai kompetensi target.
+- Pencatatan progres, insight, serta unggah bukti kegiatan.
+- Monitoring data bawahan dan *performance review* oleh atasan.
+- Data dummy untuk demonstrasi aplikasi.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Arsitektur data
 
-## Learning Laravel
+Dalam rancangan produksi, GrowNexia bertindak sebagai aplikasi antarmuka yang membaca dan menulis data langsung ke database Human Capital (HC). Data utama meliputi data karyawan, jabatan, kompetensi, standar kompetensi, program pengembangan, progres, dan review.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+Repository ini menggunakan database MySQL dummy untuk kebutuhan demonstrasi dan laporan kerja praktik. Database HC asli tidak disertakan karena bersifat internal.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Teknologi
 
-## Laravel Sponsors
+| Bagian | Teknologi |
+| --- | --- |
+| Backend | PHP 8.2+ dan Laravel 12 |
+| Frontend | Blade, CSS, JavaScript, Alpine.js |
+| Asset bundler | Vite |
+| Database demo | MySQL / MariaDB |
+| Pengelolaan database | phpMyAdmin (opsional) |
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Prasyarat
 
-### Premium Partners
+Pastikan perangkat telah memiliki:
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+- PHP 8.2 atau lebih baru
+- Composer
+- Node.js dan npm
+- MySQL atau MariaDB
 
-## Contributing
+## Instalasi lokal
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+1. Clone repository.
 
-## Code of Conduct
+   ```bash
+   git clone https://github.com/cripsityy/grownexia.git
+   cd grownexia
+   ```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+2. Instal dependensi backend dan frontend.
 
-## Security Vulnerabilities
+   ```bash
+   composer install
+   npm install
+   ```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+3. Salin file konfigurasi.
 
-## License
+   ```bash
+   copy .env.example .env
+   ```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+   Untuk macOS/Linux gunakan `cp .env.example .env`.
+
+4. Buat database MySQL, misalnya `grownexia`, melalui phpMyAdmin atau terminal MySQL.
+
+5. Ubah konfigurasi database pada file `.env`.
+
+   ```env
+   APP_NAME=GrowNexia
+   APP_ENV=local
+   APP_URL=http://127.0.0.1:8000
+
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=grownexia
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
+
+   Isi `DB_PASSWORD` dengan password MySQL lokal apabila MySQL kamu menggunakan password.
+
+6. Buat application key, jalankan migrasi, dan masukkan data dummy.
+
+   ```bash
+   php artisan key:generate
+   php artisan migrate:fresh --seed
+   php artisan storage:link
+   ```
+
+7. Jalankan aplikasi.
+
+   ```bash
+   php artisan serve
+   ```
+
+8. Pada terminal lain, jalankan Vite.
+
+   ```bash
+   npm run dev
+   ```
+
+   Aplikasi dapat dibuka melalui `http://127.0.0.1:8000`.
+
+## Akun demo
+
+Setelah menjalankan seeder, akun berikut tersedia:
+
+| Peran | Email | Password |
+| --- | --- | --- |
+| Karyawan | `aliyah@growpath.test` | `password` |
+| HC / data demo | `hc@growpath.test` | `password` |
+
+> Akun dan data ini hanya untuk demo. Jangan gunakan password tersebut pada lingkungan produksi.
+
+## Struktur direktori
+
+```text
+app/                    # Controller dan model aplikasi
+database/migrations/    # Struktur database
+database/seeders/       # Data dummy
+resources/views/        # Halaman Blade
+resources/css/          # Styling aplikasi
+routes/web.php          # Routing aplikasi
+documentation/          # Diagram UML, flowchart, dan sequence diagram
+deployment/             # Artefak deployment dan dump database demo
+```
+
+## Database dummy
+
+Apabila ingin mengimpor data demo melalui phpMyAdmin, gunakan file berikut:
+
+```text
+deployment/grownexia-database.sql
+```
+
+Buat database `grownexia`, pilih menu **Import** di phpMyAdmin, lalu unggah file tersebut. Jangan mengimpor data internal atau kredensial dari database HC asli ke repository ini.
+
+## Build production
+
+Untuk menghasilkan asset frontend versi production:
+
+```bash
+npm run build
+```
+
+Sebelum deployment, pastikan nilai `APP_ENV`, `APP_DEBUG`, `APP_URL`, dan konfigurasi database pada `.env` sudah sesuai dengan server tujuan. Jangan pernah mengunggah file `.env` ke repository.
+
+## Dokumentasi
+
+Diagram pendukung tersedia pada folder [`documentation`](documentation), termasuk:
+
+- Flowchart GrowNexia
+- Use Case Diagram
+- Sequence Diagram
+
+## Lisensi
+
+Proyek ini dibuat untuk kebutuhan kerja praktik dan demonstrasi akademik.
